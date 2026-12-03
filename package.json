@@ -1,0 +1,168 @@
+{
+  "name": "baja-cutting-tool",
+  "productName": "Baja Cutting Tool",
+  "version": "1.1.0",
+  "description": "Free, offline design and cut-file tool for ScanNCut-compatible cutting machines. Exports FCM files to a USB stick. No account, no cloud.",
+  "author": "Baja",
+  "license": "MIT",
+  "homepage": "https://github.com/BajaBlastedjpg/baja-cutting-tool",
+  "bugs": {
+    "url": "https://github.com/BajaBlastedjpg/baja-cutting-tool/issues"
+  },
+  "funding": "https://buymeacoffee.com/bajablasted",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BajaBlastedjpg/baja-cutting-tool.git"
+  },
+  "private": true,
+  "scripts": {
+    "build:web": "node tools/build-web.mjs",
+    "start": "npm run build:web && electron desktop",
+    "dist": "npm run build:web && electron-builder --win nsis --x64 --publish never",
+    "store": "npm run build:web && electron-builder --win appx --x64 --publish never",
+    "postinstall": "node scripts/patch-builder.js",
+    "dist:linux": "npm run build:web && electron-builder --linux AppImage deb --x64 --publish never"
+  },
+  "devDependencies": {
+    "@electron/fuses": "1.8.0",
+    "electron": "33.4.11",
+    "electron-builder": "25.1.8",
+    "resedit": "1.7.2",
+    "paper": "0.12.18",
+    "opentype.js": "1.3.4",
+    "clipper-lib": "6.4.2",
+    "@fontsource/montserrat": "5.3.0",
+    "@fontsource/archivo-black": "5.3.0",
+    "@fontsource/bebas-neue": "5.3.0",
+    "@fontsource/alfa-slab-one": "5.3.0",
+    "@fontsource/permanent-marker": "5.3.0",
+    "@fontsource/archivo": "5.3.0",
+    "@fontsource/chakra-petch": "5.3.0"
+  },
+  "build": {
+    "appId": "com.baja.cuttingtool",
+    "productName": "Baja Cutting Tool",
+    "copyright": "Copyright \u00a9 2026 Baja",
+    "directories": {
+      "app": "desktop",
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "**/*",
+      "!package-lock.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "legalTrademarks": "Baja",
+      "signAndEditExecutable": false,
+      "signtoolOptions": {
+        "publisherName": "Baja"
+      }
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Baja Cutting Tool",
+      "uninstallDisplayName": "Baja Cutting Tool",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "artifactName": "Baja-Cutting-Tool-Setup-${version}.${ext}",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "license": "build/license.txt",
+      "differentialPackage": false,
+      "installerSidebar": "build/installerSidebar.bmp",
+      "uninstallerSidebar": "build/uninstallerSidebar.bmp"
+    },
+    "fileAssociations": [
+      {
+        "ext": "fcm",
+        "name": "FCM cut file",
+        "description": "FCM cut file",
+        "icon": "build/icon.ico",
+        "role": "Editor",
+        "mimeType": "application/x-fcm-cut"
+      },
+      {
+        "ext": "baja",
+        "name": "Baja Cutting Tool project",
+        "description": "Baja Cutting Tool project",
+        "icon": "build/icon.ico",
+        "role": "Editor",
+        "mimeType": "application/x-baja-cutting-tool"
+      }
+    ],
+    "afterPack": "scripts/after-pack.js",
+    "publish": null,
+    "extraFiles": [
+      {
+        "from": "build/extra",
+        "to": ".",
+        "filter": [
+          "*.txt"
+        ]
+      }
+    ],
+    "appx": {
+      "identityName": "REPLACE-WITH-PARTNER-CENTER-Package-Identity-Name",
+      "publisher": "CN=REPLACE-WITH-PARTNER-CENTER-Publisher-ID",
+      "publisherDisplayName": "Baja",
+      "applicationId": "BajaCuttingTool",
+      "displayName": "Baja Cutting Tool",
+      "backgroundColor": "#14171a",
+      "languages": [
+        "en-US"
+      ]
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icons",
+      "category": "Graphics",
+      "executableName": "baja-cutting-tool",
+      "synopsis": "Offline design and FCM cut-file tool",
+      "description": "Free, offline design and cut-file tool for ScanNCut-compatible cutting machines. Exports FCM files to a USB stick. No account, no cloud.",
+      "maintainer": "Baja <46614563+BajaBlastedjpg@users.noreply.github.com>",
+      "vendor": "Baja",
+      "desktop": {
+        "Keywords": "cutting;vinyl;cricut;scanncut;fcm;svg;design;"
+      },
+      "artifactName": "Baja-Cutting-Tool-${version}-${arch}.${ext}"
+    },
+    "deb": {
+      "artifactName": "baja-cutting-tool_${version}_${arch}.${ext}",
+      "packageCategory": "graphics",
+      "priority": "optional"
+    },
+    "appImage": {
+      "artifactName": "Baja-Cutting-Tool-${version}-x86_64.AppImage"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-web/
+desktop/index.html
+desktop/package.json
+build/extra/
+build/license.txt
+trace/target/
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,28 @@
+[package]
+name = "baja-trace"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "WebAssembly wrapper around VectorCraft's Image Trace (vectorcraft-trace, MIT OR Apache-2.0) for Baja Cutting Tool"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+vectorcraft-trace = { git = "https://github.com/storytold/vectorcraft", rev = "83b2c22b784e8ad1111371245ee3818b97aa39a5" }
+kurbo = { version = "0.13", features = ["serde"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[patch.crates-io]
+hayro-syntax = { git = "https://github.com/storytold/craft-libs", rev = "a5669ed2f1ba62545a1f0d884ecbd0fd0fbd06e0" }
+hayro-interpret = { git = "https://github.com/storytold/craft-libs", rev = "a5669ed2f1ba62545a1f0d884ecbd0fd0fbd06e0" }
+
+[workspace]

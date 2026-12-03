@@ -1,0 +1,24 @@
+BAJA CUTTING TOOL - PRIVACY
+
+Short version: nothing leaves your computer.
+
+- No accounts, no sign-in, no cloud.
+- No analytics, tracking, crash reporting or advertising.
+- The app makes no internet connections. The desktop app blocks any it is
+  not expecting.
+
+What the app stores, only on your computer:
+- Your settings (units, theme, last font) and the window size and position.
+- The fonts list, only if you choose "Use fonts on this computer". The fonts
+  are read where they are; nothing is copied or sent anywhere.
+- Log files (desktop app only), so problems can be diagnosed:
+  Windows: %APPDATA%\Baja Cutting Tool\logs
+  Linux:   ~/.config/Baja Cutting Tool/logs
+  They hold technical messages about starting up and errors, not your
+  designs. You can delete them at any time.
+- Files you save go only where you choose to save them.
+
+Uninstalling removes the app. To remove settings and logs too, delete the
+"Baja Cutting Tool" folder shown above (the one that holds "logs").
+
+Questions: open an issue at {{ISSUES}}

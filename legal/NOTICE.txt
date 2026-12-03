@@ -1,0 +1,31 @@
+BAJA CUTTING TOOL - NOTICE
+
+Baja Cutting Tool is open-source software under the MIT License (LICENSE.txt),
+with these exceptions and notes.
+
+1. FCM READER/WRITER
+   The FCM file code (fcmcore.js, shipped as FCM-SOURCE.txt) is under the
+   Mozilla Public License 2.0. Changes to that file must stay under MPL-2.0.
+   The rest of the app may be used under MIT.
+
+2. THIRD-PARTY PARTS
+   Bundled libraries, fonts and the image-trace engine keep their own licences.
+   See THIRD-PARTY-NOTICES.txt (or Help > Third-party notices).
+
+3. NAME AND LOGO
+   The MIT License covers the code, not the "Baja Cutting Tool" name or its
+   logo. If you publish a modified version, give it a different name and
+   icon so people can tell it apart from the original.
+
+4. TRADEMARKS
+   Brother, ScanNCut and CanvasWorkspace are trademarks of Brother Industries,
+   Ltd. Baja Cutting Tool is not made, endorsed or supported by Brother; these
+   names are used only to say which machines it works with.
+
+5. CUT AT YOUR OWN RISK
+   Always make a test cut on scrap material first. Fonts installed on your
+   computer and artwork you import stay under their own terms; check a font's
+   licence before selling things cut with it.
+
+6. PRIVACY
+   The app collects nothing and makes no internet connections. See PRIVACY.txt.
